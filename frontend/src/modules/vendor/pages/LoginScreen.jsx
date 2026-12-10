@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sprout, Mail, Lock, Loader2, ArrowRight, Smartphone, ShieldCheck, Eye, EyeOff, Pencil } from 'lucide-react';
+import { Mail, Lock, Loader2, ArrowRight, Smartphone, ShieldCheck, Eye, EyeOff, Pencil } from 'lucide-react';
 import api from '@/lib/axios';
 import { useVendorAuth } from '@/modules/vendor/contexts/VendorAuthContext';
 
@@ -133,8 +133,8 @@ export default function LoginScreen() {
                 className="w-full max-w-md bg-white/80 backdrop-blur-xl p-8 rounded-[40px] border border-white shadow-2xl shadow-emerald-900/5 relative z-10"
             >
                 <div className="flex flex-col items-center mb-8 text-center">
-                    <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 200, damping: 15, delay: 0.2 }} className="w-20 h-20 bg-primary rounded-[24px] flex items-center justify-center text-white mb-6 shadow-xl shadow-primary/30">
-                        <Sprout size={40} />
+                    <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 200, damping: 15, delay: 0.2 }} className="w-28 h-20 bg-white rounded-[24px] flex items-center justify-center p-2 mb-6 shadow-xl shadow-emerald-900/10 border border-slate-100">
+                        <img src="/logo-mark.png" alt="KisaanKart" className="w-full h-full object-contain" draggable="false" />
                     </motion.div>
                     <h1 className="text-3xl font-black text-slate-900 tracking-tight">Vendor Portal</h1>
                     <p className="text-slate-500 font-medium mt-2">Manage your products and orders</p>

@@ -3,6 +3,8 @@ import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, Plus, Minus } from 'lucide-react'
 import { unitPriceForQuantity, usefulBulkTiers } from '../../utils/pricing'
+import { minQty, stepUp, stepDown } from '../../utils/quantity'
+import QtyInput from './QtyInput'
 import { Button } from '@/components/ui/button'
 
 export default function QuantityModal({ isOpen, onClose, product, onAdd }) {
@@ -19,14 +21,13 @@ export default function QuantityModal({ isOpen, onClose, product, onAdd }) {
     );
     const hasOriginalPrice = strikeMrp > unitBase;
 
-    const unitPriceForQty = (qty) => {
-        const q = Math.max(1, Number(qty) || 1);
-        return unitPriceForQuantity(unitBase, product.bulkPricing, q);
-    };
-    const lineTotal = (qty) => unitPriceForQty(qty) * Math.max(1, Number(qty) || 1);
+    const least = minQty(product.unit);
+    const validQty = (qty) => Math.max(least, Number(qty) || 1);
+    const unitPriceForQty = (qty) => unitPriceForQuantity(unitBase, product.bulkPricing, validQty(qty));
+    const lineTotal = (qty) => Math.round(unitPriceForQty(qty) * validQty(qty) * 100) / 100;
 
     const handleFinalAdd = () => {
-        const finalQty = Math.max(1, Number(modalQty) || 1);
+        const finalQty = validQty(modalQty);
         onAdd(product, finalQty);
         onClose();
     };
@@ -94,28 +95,19 @@ export default function QuantityModal({ isOpen, onClose, product, onAdd }) {
 
                                 <div className="flex items-center bg-white border border-emerald-200 rounded-xl overflow-hidden h-11">
                                     <button
-                                        onClick={() => setModalQty(Math.max(1, (Number(modalQty) || 1) - 1))}
+                                        onClick={() => setModalQty(Math.max(least, stepDown(validQty(modalQty), product.unit)))}
                                         className="w-10 h-full flex items-center justify-center text-emerald-600 hover:bg-emerald-50 transition-colors border-r border-emerald-100"
                                     >
                                         <Minus size={16} strokeWidth={3} />
                                     </button>
-                                    <input
-                                        type="number"
-                                        min="1"
+                                    <QtyInput
                                         value={modalQty}
-                                        onChange={(e) => {
-                                            const val = e.target.value === '' ? '' : parseInt(e.target.value);
-                                            setModalQty(val === '' ? '' : (isNaN(val) ? 1 : Math.max(1, val)));
-                                        }}
-                                        onBlur={(e) => {
-                                            if (e.target.value === '' || isNaN(parseInt(e.target.value))) {
-                                                setModalQty(1);
-                                            }
-                                        }}
+                                        unit={product.unit}
+                                        onCommit={setModalQty}
                                         className="w-12 h-full flex items-center justify-center font-black text-slate-900 bg-slate-50/50 text-center outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                                     />
                                     <button
-                                        onClick={() => setModalQty((Number(modalQty) || 1) + 1)}
+                                        onClick={() => setModalQty(stepUp(validQty(modalQty), product.unit))}
                                         className="w-10 h-full flex items-center justify-center text-emerald-600 hover:bg-emerald-50 transition-colors border-l border-emerald-100"
                                     >
                                         <Plus size={16} strokeWidth={3} />

@@ -5,6 +5,7 @@ import GlobalSetting from "../models/globalSetting.js";
 import { geocodeAddress } from "./geo.js";
 import { getStorefrontOffersByProduct } from "./storefrontAvailability.js";
 import { priceForQuantity } from "./pricing.js";
+import { isValidQtyFor, qtyErrorFor } from "./quantityRules.js";
 
 // Bulk tiers apply only when cheaper than the normal rate (see utils/pricing.js)
 export const calculateItemPriceForCheckout = (product, quantity) =>
@@ -82,12 +83,11 @@ export async function computeSplitCheckoutPayload({
   for (const item of cart.items) {
     const product = item.productId;
     if (!product) continue;
-    const maxQty = Number(process.env.MAX_CART_ITEM_QTY) || 10000;
-    if (!Number.isFinite(item.quantity) || item.quantity <= 0 || item.quantity > maxQty) {
+    if (!isValidQtyFor(Number(item.quantity), product.unit)) {
       return {
         ok: false,
         status: 400,
-        message: `The quantity for ${product.name || "an item"} is not valid. Please enter between 1 and ${maxQty.toLocaleString("en-IN")} and try again.`,
+        message: `The quantity for ${product.name || "an item"} is not valid. ${qtyErrorFor(product.unit)}`,
       };
     }
     const offer = offers.get(product._id.toString());

@@ -33,11 +33,13 @@ import { getBrowseLocationParams } from '../utils/storefrontParams'
 import { optimizedImage } from '../utils/optimizedImage'
 import { useRequireAuth } from '../hooks/useRequireAuth'
 import { unitPriceForQuantity, usefulBulkTiers, bestBulkRate, perUnitLabel } from '../utils/pricing'
+import { minQty, stepUp, stepDown } from '../utils/quantity'
+import QtyInput from '../components/common/QtyInput'
 
 export default function ProductDetailScreen() {
   const { id } = useParams()
   const navigate = useNavigate()
-  const { addToCart, cartItems, updateQuantity } = useCart()
+  const { addToCart, cartItems, setQuantity: setCartQuantity } = useCart()
   const { toggleWishlist, isWishlisted } = useWishlist()
   const { requireAuth } = useRequireAuth()
   const locationCtx = useLocation()
@@ -395,31 +397,19 @@ export default function ProductDetailScreen() {
 
                 <div className="flex items-center gap-2 bg-white border border-slate-200 rounded-lg p-1 h-12 w-32">
                   <button
-                    onClick={() => setQuantity(prev => Math.max(1, (Number(prev) || 1) - 1))}
+                    onClick={() => setQuantity(prev => Math.max(minQty(product.unit), stepDown(Number(prev) || 1, product.unit)))}
                     className="w-8 h-full flex items-center justify-center rounded-md hover:bg-slate-50 text-slate-600 transition-colors"
                   >
                     <Minus size={18} />
                   </button>
-                  <input
-                    type="number"
-                    min="1"
+                  <QtyInput
                     value={quantity}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      if (val === '') {
-                        setQuantity('');
-                      } else {
-                        const num = parseInt(val);
-                        if (!isNaN(num) && num > 0) setQuantity(num);
-                      }
-                    }}
-                    onBlur={() => {
-                      if (!quantity || Number(quantity) < 1) setQuantity(1);
-                    }}
+                    unit={product.unit}
+                    onCommit={setQuantity}
                     className="flex-1 w-full text-center text-lg font-bold border-none focus:outline-none bg-transparent [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                   />
                   <button
-                    onClick={() => setQuantity(prev => (Number(prev) || 0) + 1)}
+                    onClick={() => setQuantity(prev => stepUp(Number(prev) || 0, product.unit))}
                     className="w-8 h-full flex items-center justify-center rounded-md hover:bg-slate-50 text-slate-600 transition-colors"
                   >
                     <Plus size={18} />
@@ -428,11 +418,10 @@ export default function ProductDetailScreen() {
 
                 <Button
                   onClick={requireAuth(() => {
-                    const finalQty = Number(quantity) || 1;
+                    const finalQty = Math.max(minQty(product.unit), Number(quantity) || 1);
                     if (cartItem) {
-                      const delta = finalQty - cartItem.quantity;
-                      if (delta !== 0) {
-                        updateQuantity(id, delta);
+                      if (finalQty !== cartItem.quantity) {
+                        setCartQuantity(id, finalQty);
                       }
                     } else {
                       addToCart({ ...product, price: currentPrice }, finalQty);
@@ -454,31 +443,19 @@ export default function ProductDetailScreen() {
           <div className="flex items-center gap-2 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
             <div className="flex items-center gap-1 bg-slate-50 border border-slate-100 rounded-lg p-1 min-h-[40px] w-28 shrink-0">
               <button
-                onClick={() => setQuantity(prev => Math.max(1, (Number(prev) || 1) - 1))}
+                onClick={() => setQuantity(prev => Math.max(minQty(product.unit), stepDown(Number(prev) || 1, product.unit)))}
                 className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-md bg-white shadow-sm text-slate-900 active:scale-95 transition-transform font-bold"
               >
                 <Minus size={16} />
               </button>
-              <input
-                type="number"
-                min="1"
+              <QtyInput
                 value={quantity}
-                onChange={(e) => {
-                  const val = e.target.value;
-                  if (val === '') {
-                    setQuantity('');
-                  } else {
-                    const num = parseInt(val);
-                    if (!isNaN(num) && num > 0) setQuantity(num);
-                  }
-                }}
-                onBlur={() => {
-                  if (!quantity || Number(quantity) < 1) setQuantity(1);
-                }}
+                unit={product.unit}
+                onCommit={setQuantity}
                 className="flex-1 w-full text-center text-xs font-black text-slate-900 tracking-tighter border-none focus:outline-none bg-transparent [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
               />
               <button
-                onClick={() => setQuantity(prev => (Number(prev) || 0) + 1)}
+                onClick={() => setQuantity(prev => stepUp(Number(prev) || 0, product.unit))}
                 className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-md bg-white shadow-sm text-slate-900 active:scale-95 transition-transform font-bold"
               >
                 <Plus size={16} />
@@ -487,11 +464,10 @@ export default function ProductDetailScreen() {
 
             <Button
               onClick={requireAuth(() => {
-                const finalQty = Number(quantity) || 1;
+                const finalQty = Math.max(minQty(product.unit), Number(quantity) || 1);
                 if (cartItem) {
-                  const delta = finalQty - cartItem.quantity;
-                  if (delta !== 0) {
-                    updateQuantity(id, delta);
+                  if (finalQty !== cartItem.quantity) {
+                    setCartQuantity(id, finalQty);
                   }
                 } else {
                   addToCart({ ...product, price: currentPrice }, finalQty);

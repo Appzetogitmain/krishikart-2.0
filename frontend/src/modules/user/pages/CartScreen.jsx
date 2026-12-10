@@ -19,6 +19,7 @@ import {
 } from 'lucide-react'
 import PageTransition from '../components/layout/PageTransition'
 import { Button } from '@/components/ui/button'
+import QtyInput from "../components/common/QtyInput"
 import { useCart } from '../contexts/CartContext'
 import DesktopCart from '../components/cart/DesktopCart'
 
@@ -171,10 +172,11 @@ export default function CartScreen() {
                           >
                             <Minus size={14} strokeWidth={2.5} />
                           </button>
-                          <input
-                            type="number"
+                          <QtyInput
                             value={item.quantity}
-                            onChange={(e) => setQuantity(item.id, e.target.value)}
+                            unit={item.unit}
+                            allowZero
+                            onCommit={(q) => setQuantity(item.id, q)}
                             className="w-8 md:w-10 text-center text-sm font-black text-slate-900 md:font-bold bg-transparent border-none focus:ring-0 focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none tabular-nums"
                           />
                           <button

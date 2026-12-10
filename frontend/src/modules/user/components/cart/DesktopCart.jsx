@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { ArrowLeft, ArrowRight, ChevronRight, Info, Leaf, Minus, PackageCheck, Plus, ShieldCheck, ShoppingBag, ShoppingCart, Trash2, Truck } from 'lucide-react'
 import { useCart } from '../../contexts/CartContext'
+import QtyInput from '../common/QtyInput'
 import { optimizedImage } from '../../utils/optimizedImage'
 import { askConfirm } from '@/lib/confirmDialog';
 
@@ -108,7 +109,7 @@ export default function DesktopCart({ deliveryFee, tax, taxRateString, total, re
                                                 <button type="button" aria-label="Remove one" onClick={() => updateQuantity(item.id, -1)} className="w-12 h-12 flex items-center justify-center text-slate-700 hover:bg-slate-50">
                                                     <Minus size={20} />
                                                 </button>
-                                                <input type="number" value={item.quantity} aria-label="Quantity" onChange={(e) => setQuantity(item.id, e.target.value)}
+                                                <QtyInput value={item.quantity} unit={item.unit} allowZero onCommit={(q) => setQuantity(item.id, q)}
                                                     className="w-16 h-12 text-center text-[20px] font-semibold text-slate-900 border-x border-slate-200 focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none tabular-nums" />
                                                 <button type="button" aria-label="Add one" onClick={() => updateQuantity(item.id, 1)} className="w-12 h-12 flex items-center justify-center bg-green-700 text-white hover:bg-green-800">
                                                     <Plus size={20} />

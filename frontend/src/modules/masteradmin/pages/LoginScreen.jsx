@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ShieldCheck, Mail, Lock, Loader2, ArrowRight, Eye, EyeOff } from 'lucide-react';
+import { Mail, Lock, Loader2, ArrowRight, Eye, EyeOff } from 'lucide-react';
 
 import api from '../../../lib/axios';
 import { useMasterAdminAuth } from '../contexts/MasterAdminAuthContext';
@@ -57,9 +57,9 @@ export default function LoginScreen() {
                         initial={{ rotate: -10 }}
                         animate={{ rotate: 0 }}
                         transition={{ type: "spring", stiffness: 200 }}
-                        className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center shadow-lg shadow-emerald-100 mb-6"
+                        className="w-28 h-20 bg-white rounded-2xl flex items-center justify-center p-2 shadow-lg shadow-emerald-100 border border-slate-100 mb-6"
                     >
-                        <ShieldCheck className="text-white w-10 h-10" />
+                        <img src="/logo-mark.png" alt="KisaanKart" className="w-full h-full object-contain" draggable="false" />
                     </motion.div>
                     <h2 className="text-3xl font-black text-slate-900 tracking-tight">Master Admin</h2>
                     <p className="text-slate-400 font-medium text-sm mt-2 uppercase tracking-widest">Admin Panel</p>

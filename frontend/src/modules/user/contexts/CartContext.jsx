@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useMemo, useEffect } from 'react';
+import { stepUp, stepDown, normalizeQty } from '../utils/quantity';
 import api from '@/lib/axios';
 import { toast } from 'sonner';
 
@@ -132,6 +133,7 @@ export function CartProvider({ children }) {
         }
     };
 
+    // + / - buttons: delta > 0 = one step up, delta < 0 = one step down (kg/ltr: 0.5 -> 1 -> 2 ..., utils/quantity.js)
     const updateQuantity = async (productId, delta) => {
         const token = localStorage.getItem('userToken') || localStorage.getItem('token');
 
@@ -139,7 +141,7 @@ export function CartProvider({ children }) {
         setCartItems((prevItems) => {
             const updated = prevItems.map((item) => {
                 if (item.id === productId) {
-                    newQty = Math.max(0, item.quantity + delta);
+                    newQty = delta > 0 ? stepUp(item.quantity, item.unit) : stepDown(item.quantity, item.unit);
                     return { ...item, quantity: newQty };
                 }
                 return item;
@@ -160,7 +162,8 @@ export function CartProvider({ children }) {
 
     const setQuantity = async (productId, quantity) => {
         const token = localStorage.getItem('userToken') || localStorage.getItem('token');
-        const targetQty = Math.max(0, parseInt(quantity) || 0);
+        const unit = cartItems.find((item) => item.id === productId)?.unit;
+        const targetQty = normalizeQty(quantity, unit) || 0;
 
         setCartItems((prevItems) =>
             prevItems.map((item) => {

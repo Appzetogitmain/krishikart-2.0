@@ -11,7 +11,7 @@ const orderItemSchema = new mongoose.Schema({
     quantity: {
         type: Number,
         required: true,
-        min: 1
+        min: 0.5 // 0.5 kg / 0.5 litre (utils/quantityRules.js)
     },
     unit: String,
     price: {
@@ -55,7 +55,7 @@ const returnItemSchema = new mongoose.Schema({
     quantity: {
         type: Number,
         required: true,
-        min: 1
+        min: 0.5
     },
     unit: String
 }, { _id: false });

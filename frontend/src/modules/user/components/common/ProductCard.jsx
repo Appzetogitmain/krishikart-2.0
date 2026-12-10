@@ -12,6 +12,7 @@ import HighlightText from './HighlightText'
 import { useRequireAuth } from '../../hooks/useRequireAuth'
 import { optimizedImage } from '../../utils/optimizedImage'
 import { bestBulkRate, perUnitLabel } from '../../utils/pricing'
+import QtyInput from './QtyInput'
 
 /** Light haptic tap on phones that support it (ignored elsewhere). */
 const tapFeedback = () => {
@@ -32,7 +33,6 @@ export default function ProductCard({ product, layout = 'grid', highlight = '' }
     // The quantity picker is only mounted once it has been opened, to keep long lists light
     const [pickerMounted, setPickerMounted] = useState(false)
     const [addAreaActive, setAddAreaActive] = useState(false)
-    const [localQuantity, setLocalQuantity] = useState('')
     const [imgLoaded, setImgLoaded] = useState(false)
 
     useEffect(() => {
@@ -45,9 +45,6 @@ export default function ProductCard({ product, layout = 'grid', highlight = '' }
     const cartItem = cartItems.find(item => item.id === productId)
     const quantity = cartItem ? cartItem.quantity : 0
 
-    useEffect(() => {
-        setLocalQuantity(quantity > 0 ? quantity.toString() : '')
-    }, [quantity])
     const displayPrice = Number(product.effectiveStorefrontPrice ?? product.price ?? 0)
     const comparePriceMrp = Number(product.comparePrice || product.mrp || 0)
     const catalogList = Number(product.storefrontListPrice ?? product.price ?? 0)
@@ -88,35 +85,14 @@ export default function ProductCard({ product, layout = 'grid', highlight = '' }
 
     const handleDecrement = requireAuth((e) => {
         e.stopPropagation()
-        if (quantity > 1) {
-            updateQuantity(productId, -1)
-        } else {
-            removeFromCart(productId)
-        }
+        // updateQuantity steps down by the unit (2 kg -> 1 -> 0.5) and drops the item at 0
+        updateQuantity(productId, -1)
     })
 
-    const handleQuantityInput = requireAuth((e) => {
-        e.stopPropagation()
-        const value = e.target.value
-        if (value === '') {
-            setLocalQuantity('')
-            return
-        }
-        setLocalQuantity(value)
-        const newQty = parseInt(value)
-        if (!isNaN(newQty)) {
-            if (newQty <= 0) {
-                removeFromCart(productId)
-            } else {
-                setQuantity(productId, newQty)
-            }
-        }
-    })
-
-    const handleBlur = () => {
-        if (localQuantity === '' || isNaN(parseInt(localQuantity))) {
-            setLocalQuantity(quantity.toString())
-        }
+    // Typed quantity (QtyInput keeps "0.5" while it is being typed); 0 removes the item
+    const handleQuantityCommit = (q) => {
+        if (q <= 0) removeFromCart(productId)
+        else setQuantity(productId, q)
     }
 
     if (layout === 'list') {
@@ -190,12 +166,13 @@ export default function ProductCard({ product, layout = 'grid', highlight = '' }
                                     ) : (
                                         <div className="inline-flex items-center bg-slate-50 rounded-lg text-slate-900 border border-slate-100 md:bg-white md:border-primary overflow-hidden">
                                             <button type="button" onClick={handleDecrement} className="size-8 flex items-center justify-center p-0 hover:text-red-500 transition-colors md:text-primary"><Minus size={12} strokeWidth={3} /></button>
-                                            <input
-                                                type="number"
-                                                value={localQuantity}
-                                                onChange={handleQuantityInput}
-                                                onBlur={handleBlur}
-                                                className="text-[10px] font-black w-5 text-center bg-transparent border-none focus:outline-none p-0 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none md:font-bold md:w-6"
+                                            <QtyInput
+                                                value={quantity}
+                                                unit={product.unit}
+                                                allowZero
+                                                onCommit={handleQuantityCommit}
+                                                onClick={(e) => e.stopPropagation()}
+                                                className="text-[10px] font-black w-7 text-center bg-transparent border-none focus:outline-none p-0 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none md:font-bold md:w-6"
                                             />
                                             <button type="button" onClick={handleIncrement} className="size-8 flex items-center justify-center p-0 hover:text-primary transition-colors md:text-primary"><Plus size={12} strokeWidth={3} /></button>
                                         </div>
@@ -361,13 +338,12 @@ export default function ProductCard({ product, layout = 'grid', highlight = '' }
                                         >
                                             <Minus size={14} strokeWidth={3} />
                                         </button>
-                                        <input
-                                            type="number"
-                                            inputMode="numeric"
-                                            value={localQuantity}
-                                            onChange={handleQuantityInput}
-                                            onBlur={handleBlur}
-                                            aria-label="Quantity"
+                                        <QtyInput
+                                            value={quantity}
+                                            unit={product.unit}
+                                            allowZero
+                                            onCommit={handleQuantityCommit}
+                                            onClick={(e) => e.stopPropagation()}
                                             className="text-[13px] font-black min-w-0 flex-1 text-center bg-transparent border-none text-white focus:outline-none p-0 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                                         />
                                         <button

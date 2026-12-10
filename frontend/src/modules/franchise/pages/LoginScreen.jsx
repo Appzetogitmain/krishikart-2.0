@@ -131,8 +131,8 @@ export default function LoginScreen() {
             {/* Left Panel */}
             <div className="hidden md:flex flex-1 flex-col justify-between p-12 relative z-10 border-r border-slate-800">
                 <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-white rounded-sm flex items-center justify-center text-slate-900 shadow-xl">
-                        <Home size={24} />
+                    <div className="w-14 h-11 bg-white rounded-md flex items-center justify-center p-1 shadow-xl">
+                        <img src="/logo-mark.png" alt="KisaanKart" className="w-full h-full object-contain" draggable="false" />
                     </div>
                     <div className="flex flex-col">
                         <span className="text-white text-lg font-black tracking-tight leading-none uppercase">Kisaankart</span>

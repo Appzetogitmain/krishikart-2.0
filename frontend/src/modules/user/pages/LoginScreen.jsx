@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Phone, ArrowRight, ShieldCheck, CheckCircle2, Sprout, Pencil } from 'lucide-react'
+import { Phone, ArrowRight, ShieldCheck, CheckCircle2, Pencil } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -127,8 +127,8 @@ export default function LoginScreen() {
                     <div className="absolute bottom-0 left-0 w-80 h-80 bg-black/10 rounded-full translate-y-1/2 -translate-x-1/2 blur-3xl" />
 
                     <div className="relative z-10 flex items-center gap-3">
-                        <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center text-primary shadow-lg border border-white">
-                            <Sprout size={24} />
+                        <div className="w-14 h-12 bg-white rounded-lg flex items-center justify-center p-1 shadow-lg border border-white">
+                            <img src="/logo-mark.png" alt="KisaanKart" className="w-full h-full object-contain" draggable="false" />
                         </div>
                         <span className="text-xl font-bold tracking-tight">Kisaankart</span>
                     </div>
@@ -162,8 +162,8 @@ export default function LoginScreen() {
                         animate={{ opacity: 1, y: 0 }}
                         className="mb-10"
                     >
-                        <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-6 md:hidden">
-                            <Sprout size={28} />
+                        <div className="mb-6 md:hidden">
+                            <img src="/logo-mark.png" alt="KisaanKart" className="h-16 w-auto object-contain" draggable="false" />
                         </div>
                         <h1 className="text-3xl font-bold text-slate-900 tracking-tight leading-none md:text-4xl">
                             Welcome back

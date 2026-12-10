@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Navigation, ShieldCheck, ArrowRight, Phone, MessageSquare, RefreshCw, Pencil } from 'lucide-react';
+import { ShieldCheck, ArrowRight, Phone, MessageSquare, RefreshCw, Pencil } from 'lucide-react';
 import { ROUTES } from '../utils/constants';
 import { useNavigate } from 'react-router-dom';
 import api from '../../../lib/axios';
@@ -137,9 +137,9 @@ const DeliveryPartnerLogin = () => {
                     <motion.div
                         initial={{ scale: 0.8, rotate: -10 }}
                         animate={{ scale: 1, rotate: 0 }}
-                        className="w-20 h-20 bg-primary rounded-[28px] flex items-center justify-center mx-auto mb-6 shadow-2xl shadow-primary/20"
+                        className="w-28 h-20 bg-white rounded-[28px] flex items-center justify-center p-2 mx-auto mb-6 shadow-2xl shadow-emerald-900/10 border border-slate-100"
                     >
-                        <Navigation className="w-10 h-10 text-white" />
+                        <img src="/logo-mark.png" alt="KisaanKart" className="w-full h-full object-contain" draggable="false" />
                     </motion.div>
                     <motion.div
                         initial={{ opacity: 0 }}
