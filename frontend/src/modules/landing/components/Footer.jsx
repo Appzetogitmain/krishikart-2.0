@@ -47,11 +47,11 @@ export default function Footer() {
                     <div className="flex flex-col gap-6 text-white/60 font-semibold">
                         <div className="flex items-center gap-4">
                             <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-landing-primary-light"><Mail size={20} /></div>
-                            <a href="mailto:hello@kisaankart.com" className="hover:text-white">hello@kisaankart.com</a>
+                            <a href="mailto:Zookretail99@gmail.com" className="hover:text-white">Zookretail99@gmail.com</a>
                         </div>
                         <div className="flex items-center gap-4">
                             <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-landing-primary-light"><Phone size={20} /></div>
-                            <a href="tel:+919999999999" className="hover:text-white">+91 999 999 9999</a>
+                            <a href="tel:+917898908936" className="hover:text-white">+91 78989 08936</a>
                         </div>
                     </div>
                 </div>

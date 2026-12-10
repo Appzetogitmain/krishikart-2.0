@@ -1,2 +1,7 @@
 # Added by code-review-graph
 .code-review-graph/
+
+# private keys (never commit)
+*.pem
+config.bat
+node_modules

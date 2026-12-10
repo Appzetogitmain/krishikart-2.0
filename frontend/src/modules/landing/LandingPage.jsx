@@ -631,11 +631,11 @@ export default function LandingPage() {
                         <h4>Company</h4>
                         <p><strong>Kisaankart Agriculture Private Limited</strong></p>
                         <p style={{ marginTop: 8 }}>Farm-fresh agricultural produce marketplace connecting farmers, vendors, and businesses.</p>
-                        <a href="tel:+919999999999" style={{ marginTop: 16, display: 'flex', alignItems: 'center', gap: 8, color: '#aaa', fontSize: 13, textDecoration: 'none' }}>
-                            <Phone size={14} /> +91 999 999 9999
+                        <a href="tel:+917898908936" style={{ marginTop: 16, display: 'flex', alignItems: 'center', gap: 8, color: '#aaa', fontSize: 13, textDecoration: 'none' }}>
+                            <Phone size={14} /> +91 78989 08936
                         </a>
-                        <a href="mailto:hello@kisaankart.com" style={{ marginTop: 8, display: 'flex', alignItems: 'center', gap: 8, color: '#aaa', fontSize: 13, textDecoration: 'none' }}>
-                            <Mail size={14} /> hello@kisaankart.com
+                        <a href="mailto:Zookretail99@gmail.com" style={{ marginTop: 8, display: 'flex', alignItems: 'center', gap: 8, color: '#aaa', fontSize: 13, textDecoration: 'none' }}>
+                            <Mail size={14} /> Zookretail99@gmail.com
                         </a>
                     </div>
                     <div className="lp-footer-column">
